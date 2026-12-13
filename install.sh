@@ -1,6 +1,6 @@
 
 #!/usr/bin/env bash
-# Memasang rice. Config lama dicadangkan dulu.
+# Memasang Purple-Rice. Config lama dicadangkan dulu.
 set -euo pipefail
 
 R="$(cd "$(dirname "$0")" && pwd)"
@@ -21,36 +21,34 @@ pasang() {
   cp -a "$sumber" "$tujuan"
 }
 
-read -rp "Pasang semua paket, tema, dan kursor? [y/N] " a
+read -rp "Pasang paket, tema, dan kursor? [y/N] " a
 if [[ "$a" == [yY] ]]; then
   bash "$R/dependencies.sh"
 fi
 
-# Pasang font jika folder fonts tersedia.
+# Font
 if [ -d "$R/fonts" ] && compgen -G "$R/fonts/*" >/dev/null; then
   mkdir -p "$HOME/.local/share/fonts/rice"
   cp -a "$R"/fonts/* "$HOME/.local/share/fonts/rice/"
   fc-cache -f
 fi
 
-# Salin konfigurasi yang tersedia.
+# Semua konfigurasi aplikasi
 if [ -d "$R/config" ]; then
   while IFS= read -r -d '' f; do
     pasang "$f" "$C/${f#"$R/config/"}"
   done < <(find "$R/config" -type f -print0)
 fi
 
-# Pasang launcher Conky jika tersedia.
+# Launcher Conky
 if [ -f "$R/bin/start-conky" ]; then
   pasang "$R/bin/start-conky" "$HOME/.local/bin/start-conky"
   chmod +x "$HOME/.local/bin/start-conky"
 fi
 
-if [ -f "$C/conky/start.sh" ]; then
-  chmod +x "$C/conky/start.sh"
-fi
+[ -f "$C/conky/start.sh" ] && chmod +x "$C/conky/start.sh"
 
-# Integrasi Bash hanya jika file tersedia.
+# Integrasi Bash
 if [ -f "$R/shell/rice.bash" ]; then
   pasang "$R/shell/rice.bash" "$C/rice.bash"
 
@@ -61,7 +59,7 @@ if [ -f "$R/shell/rice.bash" ]; then
   fi
 fi
 
-# Autostart Conky hanya jika launcher tersedia.
+# Autostart Conky
 if [ -x "$HOME/.local/bin/start-conky" ]; then
   mkdir -p "$C/autostart"
   cat > "$C/autostart/conky-rice.desktop" <<DESK
@@ -72,7 +70,7 @@ Exec=$HOME/.local/bin/start-conky
 DESK
 fi
 
-# Pengaturan Plank bersifat opsional.
+# Pengaturan Plank
 read -rp "Terapkan pengaturan Plank (menimpa dock kamu)? [y/N] " a
 if [[ "$a" == [yY] ]]; then
   if [ -f "$R/plank/plank.dconf" ]; then
@@ -80,12 +78,12 @@ if [[ "$a" == [yY] ]]; then
     dconf dump /net/launchpad/plank/ > "$BK/plank.dconf"
     dconf load /net/launchpad/plank/ < "$R/plank/plank.dconf"
   else
-    echo "File konfigurasi Plank tidak ditemukan, dilewati."
+    echo "Konfigurasi Plank tidak ditemukan, dilewati."
   fi
 fi
 
-# Pengaturan tema bersifat opsional.
-read -rp "Terapkan tema (WhiteSur & Bibata harus sudah terpasang)? [y/N] " a
+# Tema
+read -rp "Terapkan tema WhiteSur dan Bibata? [y/N] " a
 if [[ "$a" == [yY] ]]; then
   I=org.cinnamon.desktop.interface
   gsettings set org.cinnamon.theme name 'WhiteSur-Dark-solid-purple'
@@ -97,3 +95,4 @@ fi
 
 echo "Selesai. Cadangan (jika ada): $BK"
 echo "Logout lalu login lagi."
+
