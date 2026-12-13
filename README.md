@@ -18,8 +18,8 @@
 Untuk Linux Mint 22.x. Baca dulu isi script sebelum menjalankannya.
 
 ```bash
-git clone https://github.com/USERNAME/dotfiles.git
-cd dotfiles
+git clone https://github.com/AzkalGit/Purple-Rice.git
+cd Purple-Rice
 ./install.sh
 ```
 
