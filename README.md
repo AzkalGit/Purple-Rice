@@ -39,6 +39,14 @@ Font Google Sans Code Nerd Font, Orbitron, dan Audiowide ada di folder `fonts/`.
 **Manual:** pasang Cinnamenu (Applets), Transparent Panels dan BlurCinnamon (Extensions) lewat System Settings.
 
 ## Sesuaikan dengan perangkatmu
-- `config/conky/settings.lua`: kota cuaca, nama perangkat, jenis RAM, dan warna. Pemakaian GPU hanya untuk NVIDIA.
-- `config/fastfetch/config.jsonc`: nama GPU ditulis manual.
-- `config/conky/*.conf`: posisi widget (`gap_x`, `gap_y`), dibuat di layar 1920x1080.
+
+- `config/conky/settings.lua`: sesuaikan kota cuaca, nama perangkat, jenis RAM, dan warna.
+- `config/conky/*.conf`: sesuaikan posisi widget (`gap_x`, `gap_y`) dengan resolusi layar.
+- Pengaturan GPU di Conky saat ini ditujukan untuk NVIDIA.
+
+## Catatan
+
+- Font tambahan Google Sans Code Nerd Font, Orbitron, dan Audiowide belum disertakan dalam repository.
+- Konfigurasi Ghostty, Fastfetch, dan Plank belum disertakan.
+- Cinnamenu, Transparent Panels, dan BlurCinnamon perlu dipasang secara manual melalui pengaturan Cinnamon.
+- Sebelum menjalankan installer, baca isi `install.sh` dan `dependencies.sh` terlebih dahulu.
