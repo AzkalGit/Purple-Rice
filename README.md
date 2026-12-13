@@ -46,7 +46,7 @@ Font Google Sans Code Nerd Font, Orbitron, dan Audiowide ada di folder `fonts/`.
 
 ## Catatan
 
-- Font Google Sans Code Nerd Font, Orbitron, dan Audiowide disertakan dalam folder `fonts/`.
-- Konfigurasi Ghostty, Fastfetch, dan Plank belum disertakan.
+- Font Google Sans Code Nerd Font, Orbitron, dan Audiowide tersedia di folder `fonts/`.
+- Konfigurasi Ghostty, Fastfetch, Starship, dan Plank sudah disertakan.
 - Cinnamenu, Transparent Panels, dan BlurCinnamon perlu dipasang secara manual melalui pengaturan Cinnamon.
 - Sebelum menjalankan installer, baca isi `install.sh` dan `dependencies.sh` terlebih dahulu.
