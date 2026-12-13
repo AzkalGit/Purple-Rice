@@ -1,0 +1,37 @@
+# ── Ukuran jendela ──
+window-width = 79
+window-height = 25
+
+# ── Font ──
+font-family = Google Sans Code Nerd Font
+font-size = 13
+
+# ── Warna & transparansi ──
+background = 11152f
+background-opacity = 0.82
+# theme = Purple Rain   # hapus tanda # kalau mau ganti palet warna
+
+# ── Title bar menyatu dengan terminal ──
+window-theme = ghostty
+adw-toolbar-style = flat
+# gtk-titlebar = false   # hapus tanda # kalau mau tanpa title bar
+
+# ── Padding ──
+window-padding-x = 14
+window-padding-y = 10
+window-padding-balance = true
+
+# ── Kursor ──
+cursor-style = bar
+cursor-style-blink = true
+
+# ── CSS kustom ──
+gtk-custom-css = ~/.config/ghostty/border.css
+
+# Mengubah ANSI Yellow
+palette = 3=#CBA6F7
+
+# Mengubah ANSI Bright Yellow
+palette = 11=#D7BDF5
+
+adjust-cell-height = 15%

@@ -1,0 +1,5 @@
+[docks/dock1]
+dock-items=['nemo.dockitem', 'helium.dockitem', 'com.mitchellh.ghostty.dockitem', 'steam.dockitem', 'org.clementine_player.Clementine.dockitem', 'com.microsoft.VSCode.dockitem', 'md.obsidian.Obsidian.dockitem']
+icon-size=54
+theme='Transparent'
+zoom-enabled=true

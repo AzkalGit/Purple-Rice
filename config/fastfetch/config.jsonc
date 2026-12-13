@@ -1,0 +1,22 @@
+{
+  "logo": { "source": "~/.config/ascii-rgb.txt", "type": "file-raw", "width": 22, "height": 18 },
+  "display": {
+    "separator": "  ",
+    "color": { "keys": "38;2;139;92;246" }
+  },
+  "modules": [
+    { "type": "custom", "format": "{#38;2;139;92;246}╭───────────╮" },
+    { "type": "title",  "key": "│ \uf007 user    │", "format": "{user-name}" },
+    { "type": "os",     "key": "│ \uf17c os      │" },
+    { "type": "uptime", "key": "│ \uf017 uptime  │" },
+    { "type": "cpu",    "key": "│ \uf2db cpu     │" },
+    { "type": "custom", "key": "│ \uf108 gpu 1   │", "format": "NVIDIA RTX 3050" },
+    { "type": "custom", "key": "│ \uf108 gpu 2   │", "format": "AMD Radeon 740M" },
+    { "type": "memory", "key": "│ \uf1c0 memory  │" },
+    { "type": "custom", "format": "{#38;2;139;92;246}├───────────┤" },
+    { "type": "colors", "key": "│ \uf1fc colors  │", "symbol": "circle", "block": { "range": [1, 7] } },
+    { "type": "custom", "format": "{#38;2;139;92;246}╰───────────╯" },
+    "break",
+    { "type": "command", "key": "  \uf10d", "text": "shuf -n 1 $HOME/.config/stoic.txt" }
+  ]
+}
